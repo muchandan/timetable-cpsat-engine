@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timetable-cpsat-engine"
+version = "1.0.0"
+description = "Constraint-programming academic timetable optimizer and non-destructive substitution engine supporting Google OR-Tools CP-SAT and SciPy HiGHS MILP."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "scipy>=1.11.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+cpsat = ["ortools>=9.8"]
+tui = ["rich>=13.0", "questionary>=2.0"]
+pdf = ["fpdf2>=2.7"]
+all = [
+    "ortools>=9.8",
+    "rich>=13.0",
+    "questionary>=2.0",
+    "fpdf2>=2.7",
+]
+
+[project.scripts]
+timetable-solver = "timetable_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["timetable_engine*"]

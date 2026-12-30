@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+exports/
+drafts/
+archive/
+MASTER_TIMETABLE.json
+OVERRIDE_*.json
+*.pdf
+.env
+.env.*
+.DS_Store
